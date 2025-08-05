@@ -1,0 +1,37 @@
+function Results({ questionBank, userAnswers, restartQuiz }) {
+  function getScore() {
+    let finalScore = 0;
+
+    // My solution
+    // questionBank.map((q, index) => {
+    //   if (q['answer'] === userAnswers[index]) {
+    //     finalScore++;
+    //   }
+    // });
+
+    // PedroTech solution
+    userAnswers.forEach((answer, index) => {
+      if (answer === questionBank[index].answer) {
+        finalScore++;
+      }
+    });
+
+    return finalScore;
+  }
+
+  const score = getScore();
+
+  return (
+    <div>
+      <h2>Quiz completed</h2>
+      <p className='score'>
+        Your score: {score}/{questionBank.length}
+      </p>
+      <button className='restart-button' onClick={restartQuiz}>
+        Restart Quiz
+      </button>
+    </div>
+  );
+}
+
+export default Results;
